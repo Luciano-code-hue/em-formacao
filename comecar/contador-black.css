@@ -1,11 +1,11 @@
 /* Contador regressivo da Black Friday: último dia, 30/11/2026 até 23h59 (horário de Brasília) */
-.campaign-banner { position: sticky; top: 0; z-index: 66; box-shadow: 0 6px 18px #0000002e; }
+.campaign-banner { position: sticky; top: 0; z-index: 66; background: #c8102e !important; color: #fff !important; border-bottom: 1px solid #ff8a8a !important; box-shadow: 0 6px 18px #0000004d; }
 .campaign-banner .contador-black { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 6px 22px; margin: 0; text-align: center; line-height: 1.3; }
 .campaign-banner .contador-black__texto { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .campaign-banner .contador-black__titulo { font-size: 21px; text-transform: uppercase; font-weight: 800; letter-spacing: 1.3px; }
 .campaign-banner .contador-black__aviso { font-size: 14px; font-weight: 600; opacity: .92; }
 .contador-black__relogio { display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
-.contador-black__bloco { display: flex; flex-direction: column; align-items: center; min-width: 54px; padding: 6px 6px 5px; border-radius: 6px; background: #00000038; border: 1px solid #ffffff33; }
+.contador-black__bloco { display: flex; flex-direction: column; align-items: center; min-width: 54px; padding: 6px 6px 5px; border-radius: 6px; background: #7a0a1c; border: 1px solid #ffffff4d; }
 .campaign-banner .contador-black__numero { font-size: 26px; font-weight: 800; line-height: 1; letter-spacing: .5px; }
 .campaign-banner .contador-black__unidade { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-top: 3px; opacity: .85; }
 .contador-black__separador { font-size: 22px; font-weight: 800; opacity: .7; }
