@@ -80,15 +80,16 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 .ident .nomes{margin-top:14px;font:600 12.5px/1.5 var(--t);color:var(--muted);display:flex;flex-wrap:wrap;justify-content:center}
 .ident .nomes b{font-weight:600;white-space:nowrap;color:var(--ink);opacity:.86}
 .ident .nomes b + b::before{content:"·";color:var(--faint);margin:0 7px}
-.frase{margin:20px auto 0;max-width:23ch;font:600 22px/1.22 var(--t);letter-spacing:-.015em;text-align:center}
+.rodape .frase{color:var(--ink)}
+.frase{margin:6px auto 14px;max-width:23ch;font:600 22px/1.22 var(--t);letter-spacing:-.015em;text-align:center}
 .frase em{font:italic 400 24px/1.15 var(--s);color:var(--tq)}
 
 /* ===== LIVE ===== */
 .live{margin-top:26px;display:block;border-radius:var(--r);overflow:hidden;background:linear-gradient(180deg,#141414,#0d0d0d);border:1px solid rgb(240 214 60 / .25);position:relative;transition:transform .45s var(--ease),box-shadow .45s}
 .live:hover{transform:translateY(-3px);box-shadow:0 22px 50px -26px rgb(240 214 60 / .55)}
-.live .capa{aspect-ratio:1000/351;overflow:hidden}
-.live .capa img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.live:hover .capa img{transform:scale(1.04)}
+.live .capa{overflow:hidden}
+.live .capa img{width:100%;height:auto;transition:transform 1.2s var(--ease)}
+.live:hover .capa img{transform:scale(1.02)}
 .live .corpo{padding:14px 16px 16px}
 .contador{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
 .contador .rel{display:flex;gap:6px}
@@ -145,7 +146,7 @@ body[data-para="multi"] .abas .pilula{transform:translateX(100%)}
 /* trilha */
 .trilha{position:relative;margin-top:26px;padding-left:34px}
 .trilha::before{content:"";position:absolute;left:12px;top:8px;bottom:30px;width:2px;border-radius:2px;background:var(--line)}
-.trilha .fio{position:absolute;left:12px;top:8px;width:2px;height:0;border-radius:2px;background:linear-gradient(180deg,var(--tq),var(--caramelo) 50%,var(--ambar));box-shadow:0 0 12px color-mix(in srgb,var(--acc) 60%,transparent);transition:height .25s linear}
+.trilha .fio{position:absolute;left:12px;top:8px;width:2px;height:0;border-radius:2px;background:linear-gradient(180deg,var(--tq),var(--tq) 55%,var(--caramelo));box-shadow:0 0 12px color-mix(in srgb,var(--acc) 60%,transparent);transition:height .25s linear}
 .passo{position:relative;margin-bottom:18px}
 .passo .no{position:absolute;left:-34px;top:2px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 12px/1 var(--t);background:var(--bg);border:2px solid var(--line-2);color:var(--muted);transition:all .5s var(--ease)}
 .passo.aceso .no{border-color:var(--cor);color:var(--ink);box-shadow:0 0 0 5px color-mix(in srgb,var(--cor) 16%,transparent)}
@@ -153,10 +154,10 @@ body[data-para="multi"] .abas .pilula{transform:translateX(100%)}
 
 .cartao{position:relative;display:block;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .45s var(--ease),border-color .4s,box-shadow .45s}
 .cartao:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--cor) 45%,transparent);box-shadow:0 22px 50px -26px color-mix(in srgb,var(--cor) 70%,transparent)}
-.cartao .capa{position:relative;aspect-ratio:1000/351;overflow:hidden;background:#000}
-.cartao .capa img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.cartao:hover .capa img{transform:scale(1.04)}
-.cartao .tag{position:absolute;z-index:2;top:10px;right:10px;padding:6px 10px;border-radius:99px;font:700 11.5px/1 var(--t);letter-spacing:.02em;background:rgb(11 21 36 / .72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line-2);color:var(--ink)}
+.cartao .capa{position:relative;overflow:hidden;background:#000;border-bottom:1px solid var(--line)}
+.cartao .capa img{width:100%;height:auto;transition:transform 1.2s var(--ease)}
+.cartao:hover .capa img{transform:scale(1.02)}
+.cartao .tag{display:inline-block;margin-bottom:10px;padding:6px 10px;border-radius:99px;font:700 11.5px/1 var(--t);letter-spacing:.02em;background:rgb(246 241 233 / .06);border:1px solid var(--line-2);color:var(--ink)}
 .cartao .tag.cheia{background:var(--cor);color:#08111D;border-color:transparent}
 .cartao .corpo{padding:16px 18px 18px}
 .cartao h3{font:800 19.5px/1.2 var(--t);letter-spacing:-.015em}
@@ -194,11 +195,12 @@ body[data-para="multi"] .abas .pilula{transform:translateX(100%)}
 .filtro{flex:none;padding:9px 14px;border-radius:99px;border:1px solid var(--line-2);font:600 13px/1 var(--t);color:var(--muted);transition:all .3s}
 .filtro[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#08111D}
 .temas{margin-top:14px;display:grid;gap:12px}
-.tema{display:grid;grid-template-columns:118px 1fr;gap:13px;align-items:center;padding:10px;border-radius:18px;background:var(--card);border:1px solid var(--line);transition:transform .4s var(--ease),border-color .3s,opacity .35s}
+.tema{display:grid;grid-template-columns:1fr;gap:12px;padding:10px 10px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);transition:transform .4s var(--ease),border-color .3s,opacity .35s}
 .tema:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--cor) 45%,transparent)}
 .tema[hidden]{display:none}
-.tema .mini{width:118px;aspect-ratio:1/1;border-radius:11px;overflow:hidden;background:#000}
-.tema .mini img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,18% 50%)}
+.tema .mini{width:100%;border-radius:12px;overflow:hidden;background:#000}
+.tema .mini img{width:100%;height:auto}
+.tema > div:last-child{padding:0 6px}
 .tema h4{font:700 15px/1.25 var(--t);letter-spacing:-.01em}
 .tema p{margin-top:3px;font-size:12.8px;line-height:1.4;color:var(--muted)}
 .tema .acao{margin-top:6px;display:inline-flex;align-items:center;gap:5px;font:700 12.5px/1 var(--t);color:var(--cor)}
@@ -207,11 +209,10 @@ body[data-para="multi"] .abas .pilula{transform:translateX(100%)}
 
 /* linha (canais) */
 .canais{display:grid;gap:12px}
-.cartao.linha{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center;padding:11px}
-.cartao.linha .mini{width:104px;aspect-ratio:1/1;border-radius:15px;overflow:hidden;background:#000}
-.cartao.linha .mini img{width:100%;height:100%;object-fit:cover}
-.c-wpp.linha .mini img{object-position:4% 50%}
-.c-yt.linha .mini img{object-position:60% 50%}
+.cartao.linha{display:grid;grid-template-columns:1fr;gap:12px;padding:10px 10px 14px}
+.cartao.linha .mini{width:100%;border-radius:12px;overflow:hidden;background:#000}
+.cartao.linha > div:last-child{padding:0 6px}
+.cartao.linha .mini img{width:100%;height:auto}
 .cartao.linha h3{font-size:16.5px}
 .cartao.linha .desc{font-size:13.3px;margin-top:3px}
 .cartao.linha .acao{margin-top:7px;display:inline-flex;align-items:center;gap:6px;font:700 13.5px/1 var(--t);color:var(--cor)}
@@ -236,7 +237,6 @@ a.capa{display:block}
 .compra .comprar{background:var(--cor);color:#08111D}
 .compra .ehaluno{border:1px dashed color-mix(in srgb,var(--cor) 60%,transparent);color:var(--ink);font-weight:600}
 a.mini{display:block}
-.fisioflix.linha .mini img{object-position:0% 50%}
 
 .agenda{margin-top:12px;display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--cor) 10%,transparent);border:1px solid color-mix(in srgb,var(--cor) 30%,transparent);font:600 13px/1.35 var(--t);color:var(--ink)}
 .agenda[hidden]{display:none}
@@ -258,8 +258,6 @@ a.mini{display:block}
   .trio{margin:0;border-radius:0 0 32px 32px}
 }
 @media (max-width:360px){
-  .tema{grid-template-columns:96px 1fr}
-  .tema .mini{width:96px}
   .contador .rel span{min-width:44px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -286,12 +284,11 @@ a.mini{display:block}
       <h1><img src="img/logo-fs.png" alt="Fisioterapeutas do Sono" width="420" height="314"></h1>
       <p class="nomes"><b>Dra. Flávia Baggio Nerbass</b><b>Dra. Liliane Mendes</b><b>Dra. Rafaela Andrade</b></p>
     </div>
-    <p class="frase">A escola que mais forma <em>fisioterapeutas do sono</em> do Brasil.</p>
   </header>
 
   <!-- ===== LIVE ===== -->
   <a class="live revela visto" id="live" href="https://cursos.fisioterapeutasdosono.com.br/lives" data-destino="bastidores">
-    <div class="capa"><img src="img/bastidores.webp" alt="Bastidores do Sono: toda terça, às 19h30, ao vivo e gratuito" width="1000" height="351"></div>
+    <div class="capa"><img src="img/bastidores.webp" alt="Bastidores do Sono: toda terça, às 19h30, ao vivo e gratuito" width="1200" height="446"></div>
     <div class="corpo">
       <div class="contador" aria-live="polite">
         <div class="rel" aria-hidden="true">
@@ -333,8 +330,9 @@ a.mini{display:block}
       <article class="passo destaque c-amb" id="passo-f5">
         <span class="reco">Recomendado para você</span>
         <div class="cartao">
-          <a class="capa" href="https://cursos.fisioterapeutasdosono.com.br/eseforosono" data-destino="eseforosono-pagina" aria-label="Conhecer o curso E se for o Sono?"><img src="img/esefor.webp" alt="E se for o Sono? Abordagem multidisciplinar do sono" width="1000" height="351"><span class="tag cheia">Principal</span></a>
+          <a class="capa" href="https://cursos.fisioterapeutasdosono.com.br/eseforosono" data-destino="eseforosono-pagina" aria-label="Conhecer o curso E se for o Sono?"><img src="img/esefor.webp" alt="E se for o Sono? Abordagem multidisciplinar do sono" width="1200" height="478"></a>
           <div class="corpo">
+            <span class="tag cheia">Principal</span>
             <p class="etapa">Curso multiprofissional · Método SONAR</p>
             <h3>E se for o Sono? · <em>abordagem multidisciplinar</em></h3>
             <p class="desc">Detectar, interpretar, encaminhar e intervir nos distúrbios do sono com quem está à frente das maiores pesquisas e centros de referência do Brasil.</p>
@@ -350,8 +348,9 @@ a.mini{display:block}
       <article class="passo destaque c-tq" id="passo-f4">
         <span class="reco">Recomendado para você</span>
         <a class="cartao" href="https://fisioterapeutasdosonomkt.com.br/clube/" data-destino="clube">
-          <div class="capa"><img src="img/clube.webp" alt="Clube de Estudos do Sono" width="1000" height="351"><span class="tag cheia">Principal</span></div>
+          <div class="capa"><img src="img/clube.webp" alt="Clube de Estudos do Sono" width="1200" height="446"></div>
           <div class="corpo">
+            <span class="tag cheia">Principal</span>
             <p class="etapa">Assinatura · encontros ao vivo</p>
             <h3>Clube de Estudos do Sono · <em>nenhum caso sozinho</em></h3>
             <p class="desc">Dois encontros ao vivo por mês para discutir casos reais e ciência do sono com fisioterapeutas, dentistas, médicos e fonoaudiólogos.</p>
@@ -368,8 +367,8 @@ a.mini{display:block}
       <div class="opcoes">
         <button class="opcao c-tq" aria-pressed="false" data-passo="f1"><i>1</i>Quero entender o sono e começar a atender esses pacientes.</button>
         <button class="opcao c-amb" aria-pressed="false" data-passo="f5"><i>2</i>Quero saber quando é o sono, a quem encaminhar e como agir junto com outras áreas.</button>
-        <button class="opcao c-car" aria-pressed="false" data-passo="f2"><i>3</i>Quero uma formação completa, com prática e certificado.</button>
-        <button class="opcao c-tq" aria-pressed="false" data-passo="f3"><i>4</i>Vou fazer a prova de certificação em Fisioterapia do Sono.</button>
+        <button class="opcao c-tq" aria-pressed="false" data-passo="f3"><i>3</i>Vou fazer a prova de certificação em Fisioterapia do Sono.</button>
+        <button class="opcao c-car" aria-pressed="false" data-passo="f2"><i>4</i>Quero uma formação completa, com prática e certificado.</button>
         <button class="opcao c-tq" aria-pressed="false" data-passo="f4"><i>5</i>Já atuo e quero discutir casos e me manter atualizado.</button>
       </div>
       <p class="resposta" aria-live="polite"></p>
@@ -384,8 +383,9 @@ a.mini{display:block}
         <span class="reco">Recomendado para você</span>
         <p class="etapa">Comece aqui · curso online</p>
         <div class="cartao">
-          <a class="capa" href="https://www.fisioterapeutasdosono.com.br/curso-fundamentos-respiratorios-do-sono-ta/" data-destino="fundamentos-pagina" aria-label="Conhecer o curso de Fundamentos"><img src="img/fundamentos.webp" alt="Fundamentos da Fisioterapia Aplicada aos Distúrbios Respiratórios do Sono" loading="lazy" width="1000" height="351"><span class="tag cheia">Acesso imediato</span></a>
+          <a class="capa" href="https://www.fisioterapeutasdosono.com.br/curso-fundamentos-respiratorios-do-sono-ta/" data-destino="fundamentos-pagina" aria-label="Conhecer o curso de Fundamentos"><img src="img/fundamentos.webp" alt="Fundamentos da Fisioterapia Aplicada aos Distúrbios Respiratórios do Sono" loading="lazy" width="1200" height="445"></a>
           <div class="corpo">
+            <span class="tag cheia">Acesso imediato</span>
             <h3>Fundamentos da Fisioterapia <em>nos distúrbios respiratórios do sono</em></h3>
             <p class="desc">Os conceitos que você precisa para entrar na área e iniciar um tratamento completo com seus pacientes.</p>
             <div class="inclui"><span>100% online</span><span>No seu ritmo</span><span>Professoras doutoras</span></div>
@@ -397,28 +397,14 @@ a.mini{display:block}
         </div>
       </article>
 
-      <article class="passo c-car revela" id="passo-f2">
+      <article class="passo c-tq revela" id="passo-f3">
         <span class="no">2</span>
         <span class="reco">Recomendado para você</span>
-        <p class="etapa">Forme-se · curso de extensão</p>
-        <a class="cartao" href="https://cursos.fisioterapeutasdosono.com.br/turma2026" data-destino="extensao">
-          <div class="capa"><img src="img/extensao.webp" alt="Curso de Extensão em Fisioterapia do Sono, lista de espera da Turma VI" loading="lazy" width="1000" height="351"><span class="tag cheia">Lista de espera</span></div>
-          <div class="corpo">
-            <h3>Curso de Extensão em Fisioterapia do Sono · <em>Turma VI</em></h3>
-            <p class="desc">Formação completa de 120 horas, com aulas ao vivo, prática presencial em Belo Horizonte e mentoria com as professoras. A turma anterior esgotou 100 vagas em 46 horas.</p>
-            <div class="inclui"><span>80h teóricas</span><span>40h práticas</span><span>Resolução COFFITO 536</span><span>2027/2028</span></div>
-            <span class="botao">Entrar na lista de espera <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </div>
-        </a>
-      </article>
-
-      <article class="passo c-tq revela" id="passo-f3">
-        <span class="no">3</span>
-        <span class="reco">Recomendado para você</span>
-        <p class="etapa">Certifique-se · revisão para a prova</p>
+        <p class="etapa">Prepare-se · revisão para a certificação</p>
         <div class="cartao">
-          <a class="capa" href="https://www.fisioterapeutasdosono.com.br/power-class/" data-destino="powerclass-pagina" aria-label="Conhecer a Power Class"><img src="img/powerclass.webp" alt="Power Class Fisioterapeutas do Sono" loading="lazy" width="1000" height="351"><span class="tag">Power Class</span></a>
+          <a class="capa" href="https://www.fisioterapeutasdosono.com.br/power-class/" data-destino="powerclass-pagina" aria-label="Conhecer a Power Class"><img src="img/powerclass.webp" alt="Power Class Fisioterapeutas do Sono" loading="lazy" width="1200" height="445"></a>
           <div class="corpo">
+            <span class="tag">Power Class</span>
             <h3>Power Class · <em>prova de certificação</em></h3>
             <p class="desc">Revisão completa para a prova de certificação em Fisioterapia do Sono: distúrbios respiratórios e não respiratórios e a atuação do fisioterapeuta em cada condição.</p>
             <div class="inclui"><span>+40h de aulas</span><span>Acesso imediato</span><span>63% dos aprovados na última prova foram alunos da FS</span></div>
@@ -428,6 +414,22 @@ a.mini{display:block}
             <a class="detalhes" href="https://www.fisioterapeutasdosono.com.br/power-class/" data-destino="powerclass-pagina">Ver tudo sobre o curso</a>
           </div>
         </div>
+      </article>
+
+      <article class="passo c-car revela" id="passo-f2">
+        <span class="no">3</span>
+        <span class="reco">Recomendado para você</span>
+        <p class="etapa">Forme-se · curso de extensão</p>
+        <a class="cartao" href="https://cursos.fisioterapeutasdosono.com.br/turma2026" data-destino="extensao">
+          <div class="capa"><img src="img/extensao.webp" alt="Curso de Extensão em Fisioterapia do Sono, lista de espera da Turma VI" loading="lazy" width="1200" height="437"></div>
+          <div class="corpo">
+            <span class="tag cheia">Lista de espera</span>
+            <h3>Curso de Extensão em Fisioterapia do Sono · <em>Turma VI</em></h3>
+            <p class="desc">Formação completa de 120 horas, com aulas ao vivo, prática presencial em Belo Horizonte e mentoria com as professoras. A turma anterior esgotou 100 vagas em 46 horas.</p>
+            <div class="inclui"><span>80h teóricas</span><span>40h práticas</span><span>Resolução COFFITO 536</span><span>2027/2028</span></div>
+            <span class="botao">Entrar na lista de espera <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
       </article>
     </div>
 
@@ -441,40 +443,40 @@ a.mini{display:block}
     </div>
     <div class="temas">
       <div class="tema c-tq revela" data-tema="exames">
-        <a class="mini" style="--pos:50% 50%" href="https://cursos.fisioterapeutasdosono.com.br/hipoxemia" data-destino="hipoxemia-pagina" aria-label="Conhecer o curso Hipoxemia Noturna"><img src="img/hipoxemia.webp" alt="" loading="lazy"></a>
+        <a class="mini" href="https://cursos.fisioterapeutasdosono.com.br/hipoxemia" data-destino="hipoxemia-pagina" aria-label="Conhecer o curso Hipoxemia Noturna"><img src="img/hipoxemia.webp" alt="" loading="lazy" width="1200" height="432"></a>
         <div><a href="https://cursos.fisioterapeutasdosono.com.br/hipoxemia" data-destino="hipoxemia-pagina"><h4>Hipoxemia Noturna</h4><p>Interprete T90, IAH, IDO e carga hipóxica e transforme dados em conduta.</p></a>
           <p class="valor">12x de R$ 166,20 ou R$ 1.607,00 à vista</p>
           <div class="compra"><a class="comprar" href="https://pay.hotmart.com/R108149554R?off=bynnsqhq&amp;checkoutMode=10" data-destino="hipoxemia-checkout">Comprar</a><a class="ehaluno" href="https://pay.hotmart.com/R108149554R?off=kzi86yr5&amp;checkoutMode=10" data-destino="hipoxemia-checkout-aluno">Aluno(a) FS: 20% off</a></div>
         </div>
       </div>
       <a class="tema c-tq revela" data-tema="exames" href="https://cursos.fisioterapeutasdosono.com.br/workshopfss" data-destino="workshop">
-        <div class="mini" style="--pos:0% 50%"><img src="img/workshop.webp" alt="" loading="lazy"></div>
+        <div class="mini"><img src="img/workshop.webp" alt="" loading="lazy" width="1200" height="432"></div>
         <div><h4>Workshop: o oxímetro mede, você interpreta</h4><p>Aula gravada para raciocinar além dos números. Assista quando quiser, por 1 ano.</p><span class="acao">Garantir acesso <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
       </a>
       <a class="tema c-tq revela" data-tema="cpap" href="https://www.trinosaude.com.br/curso-online-disturbios-respiratorios-do-sono-com-terapia-pressorica/" data-destino="pressorica">
-        <div class="mini" style="--pos:22% 50%"><img src="img/pressorica.webp" alt="" loading="lazy"></div>
+        <div class="mini"><img src="img/pressorica.webp" alt="" loading="lazy" width="1200" height="445"></div>
         <div><h4>Terapia Pressórica nos distúrbios respiratórios do sono</h4><p>Quando, como e por que usar cada modalidade de pressão positiva, do relatório ao paciente.</p><span class="acao">Conhecer o curso <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
       </a>
       <div class="tema c-tq revela" data-tema="publicos">
-        <a class="mini" style="--pos:22% 50%" href="https://www.fisioterapeutasdosono.com.br/atuacao-do-fisioterapeuta-no-sono-infantil/" data-destino="infantil-pagina" aria-label="Conhecer o curso de sono infantil"><img src="img/infantil.webp" alt="" loading="lazy"></a>
+        <a class="mini" href="https://www.fisioterapeutasdosono.com.br/atuacao-do-fisioterapeuta-no-sono-infantil/" data-destino="infantil-pagina" aria-label="Conhecer o curso de sono infantil"><img src="img/infantil.webp" alt="" loading="lazy" width="1200" height="445"></a>
         <div><a href="https://www.fisioterapeutasdosono.com.br/atuacao-do-fisioterapeuta-no-sono-infantil/" data-destino="infantil-pagina"><h4>Atuação do fisioterapeuta no sono infantil</h4><p>Sono normal por faixa etária, distúrbios da infância e adaptação da terapia pressórica na criança.</p></a>
           <p class="valor">12x de R$ 92,77 ou R$ 897,00 à vista</p>
           <div class="compra"><a class="comprar" href="https://pay.hotmart.com/Y108149756D?off=8crdv6uy&amp;checkoutMode=10" data-destino="infantil-checkout">Comprar</a></div>
         </div>
       </div>
       <a class="tema c-wpp revela" data-tema="publicos" href="https://wa.link/z2olvj" data-destino="reabilitacao">
-        <div class="mini" style="--pos:50% 50%"><img src="img/reabilitacao.webp" alt="" loading="lazy"></div>
+        <div class="mini"><img src="img/reabilitacao.webp" alt="" loading="lazy" width="1200" height="445"></div>
         <div><h4>Reabilitação Pulmonar</h4><p>Avaliação e raciocínio clínico para conduta e prescrição do exercício.</p><span class="acao">Falar com a equipe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
       </a>
       <div class="tema c-car revela" data-tema="carreira">
-        <a class="mini" style="--pos:8% 50%" href="https://cursos.fisioterapeutasdosono.com.br/b-como-empreender" data-destino="empreender-pagina" aria-label="Conhecer o curso Como Empreender"><img src="img/efs.webp" alt="" loading="lazy"></a>
+        <a class="mini" href="https://cursos.fisioterapeutasdosono.com.br/b-como-empreender" data-destino="empreender-pagina" aria-label="Conhecer o curso Como Empreender"><img src="img/efs.webp" alt="" loading="lazy" width="1200" height="445"></a>
         <div><a href="https://cursos.fisioterapeutasdosono.com.br/b-como-empreender" data-destino="empreender-pagina"><h4>Como Empreender na Fisioterapia do Sono</h4><p>Marca, PF ou PJ, operadoras, precificação e captação de pacientes, com 10 especialistas. 1 ano de acesso e certificado.</p></a>
           <p class="valor">12x de R$ 144,79 ou R$ 1.400,00 à vista</p>
           <div class="compra"><a class="comprar" href="https://pay.hotmart.com/R108149587E?off=z2b3ljkl&amp;checkoutMode=10" data-destino="empreender-checkout">Comprar</a><a class="ehaluno" href="https://pay.hotmart.com/R108149587E?off=0tqd4d6p&amp;checkoutMode=10" data-destino="empreender-checkout-aluno">Aluno(a) FS: 20% off</a></div>
         </div>
       </div>
       <a class="tema c-wpp revela" data-tema="carreira" href="https://wa.link/db84vn" data-destino="marketing">
-        <div class="mini" style="--pos:27% 50%"><img src="img/mkt.webp" alt="" loading="lazy"></div>
+        <div class="mini"><img src="img/mkt.webp" alt="" loading="lazy" width="1200" height="445"></div>
         <div><h4>Marketing Digital para profissionais da saúde</h4><p>Um mapa prático para transformar presença online em posicionamento.</p><span class="acao">Falar com a equipe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
       </a>
     </div>
@@ -505,8 +507,9 @@ a.mini{display:block}
     <div class="destaques">
       <article class="passo destaque c-amb" id="passo-m1">
         <div class="cartao">
-          <a class="capa" href="https://cursos.fisioterapeutasdosono.com.br/eseforosono" data-destino="eseforosono-pagina-multi" aria-label="Conhecer o curso E se for o Sono?"><img src="img/esefor.webp" alt="E se for o Sono? Abordagem multidisciplinar do sono" loading="lazy" width="1000" height="351"><span class="tag cheia">Comece aqui</span></a>
+          <a class="capa" href="https://cursos.fisioterapeutasdosono.com.br/eseforosono" data-destino="eseforosono-pagina-multi" aria-label="Conhecer o curso E se for o Sono?"><img src="img/esefor.webp" alt="E se for o Sono? Abordagem multidisciplinar do sono" loading="lazy" width="1200" height="478"></a>
           <div class="corpo">
+            <span class="tag cheia">Comece aqui</span>
             <p class="etapa">Curso multiprofissional · Método SONAR</p>
             <h3>E se for o Sono? · <em>abordagem multidisciplinar</em></h3>
             <p class="desc">Saiba quando ligar o radar, qual exame pedir, como ler o laudo e para quem encaminhar. Aulas de medicina, odontologia, fonoaudiologia, psicologia, nutrição e fisioterapia do sono.</p>
@@ -521,8 +524,9 @@ a.mini{display:block}
 
       <article class="passo destaque c-tq" id="passo-m2">
         <a class="cartao" href="https://fisioterapeutasdosonomkt.com.br/clube/" data-destino="clube-multi">
-          <div class="capa"><img src="img/clube.webp" alt="Clube de Estudos do Sono" loading="lazy" width="1000" height="351"><span class="tag cheia">Multiprofissional</span></div>
+          <div class="capa"><img src="img/clube.webp" alt="Clube de Estudos do Sono" loading="lazy" width="1200" height="446"></div>
           <div class="corpo">
+            <span class="tag cheia">Multiprofissional</span>
             <p class="etapa">Assinatura · encontros ao vivo</p>
             <h3>Clube de Estudos do Sono · <em>um lugar à mesa</em></h3>
             <p class="desc">Duas quartas por mês, casos reais e ciência do sono discutidos ao vivo com profissionais que veem o mesmo paciente por outros ângulos.</p>
@@ -537,15 +541,15 @@ a.mini{display:block}
     <p class="sep revela">Também para você</p>
     <div class="temas">
       <a class="tema c-amb revela" href="https://cursos.fisioterapeutasdosono.com.br/osononosune" data-destino="osononosune">
-        <div class="mini" style="--pos:50% 50%"><img src="img/osononosune.webp" alt="" loading="lazy"></div>
+        <div class="mini"><img src="img/osononosune.webp" alt="" loading="lazy" width="1200" height="477"></div>
         <div><h4>O sono nos une · imersão multiprofissional</h4><p>Dois encontros com Mapa SONAR, roteiro de triagem e certificado.</p><span class="acao">Garantir acesso <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
       </a>
       <a class="tema c-tq revela" href="https://www.trinosaude.com.br/disturbios-respiratorios-do-sono/" data-destino="drs-saude">
-        <div class="mini" style="--pos:20% 50%"><img src="img/drs.webp" alt="" loading="lazy"></div>
+        <div class="mini"><img src="img/drs.webp" alt="" loading="lazy" width="1200" height="445"></div>
         <div><h4>Distúrbios Respiratórios do Sono para profissionais da saúde</h4><p>Curso teórico para reconhecer, orientar e encaminhar o paciente com apneia.</p><span class="acao">Conhecer o curso <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
       </a>
       <a class="tema c-tq revela" href="https://cursos.fisioterapeutasdosono.com.br/workshopfss" data-destino="workshop-multi">
-        <div class="mini" style="--pos:0% 50%"><img src="img/workshop.webp" alt="" loading="lazy"></div>
+        <div class="mini"><img src="img/workshop.webp" alt="" loading="lazy" width="1200" height="432"></div>
         <div><h4>Workshop: o oxímetro mede, você interpreta</h4><p>Para médicos, fisioterapeutas e quem recebe exames de sono. Aula gravada, acesso por 1 ano.</p><span class="acao">Garantir acesso <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
       </a>
     </div>
@@ -555,7 +559,7 @@ a.mini{display:block}
   <p class="sep revela">Grátis, para todo mundo</p>
   <div class="canais">
     <a class="cartao linha c-wpp revela" href="https://whatsapp.com/channel/0029VbA3weX2kNFjthNmEA0f" data-destino="canal-whatsapp">
-      <div class="mini"><img src="img/canal.webp" alt="" loading="lazy"></div>
+      <div class="mini"><img src="img/canal.webp" alt="" loading="lazy" width="1200" height="445"></div>
       <div>
         <h3>Canal no <em>WhatsApp</em></h3>
         <p class="desc">Conteúdos exclusivos, materiais gratuitos e novidades sobre cursos e eventos.</p>
@@ -563,7 +567,7 @@ a.mini{display:block}
       </div>
     </a>
     <a class="cartao linha c-yt fisioflix revela" href="https://www.youtube.com/watch?v=YXM_etIV6NY" data-destino="fisioflix">
-      <div class="mini"><img src="img/fisioflix.webp" alt="" loading="lazy"></div>
+      <div class="mini"><img src="img/fisioflix.webp" alt="" loading="lazy" width="1200" height="429"></div>
       <div>
         <h3>Fisioflix · <em>maratone de graça</em></h3>
         <p class="desc">Todas as gravações da Imersão Fisioterapeutas do Sono liberadas no YouTube. Comece pelo episódio 1.</p>
@@ -571,7 +575,7 @@ a.mini{display:block}
       </div>
     </a>
     <a class="cartao linha c-yt revela" href="https://www.youtube.com/@FisioterapeutasdoSono" data-destino="youtube">
-      <div class="mini"><img src="img/youtube.webp" alt="" loading="lazy"></div>
+      <div class="mini"><img src="img/youtube.webp" alt="" loading="lazy" width="1200" height="446"></div>
       <div>
         <h3>Canal no <em>YouTube</em></h3>
         <p class="desc">Lives, entrevistas e aulas sobre sono para assistir quando quiser.</p>
@@ -582,7 +586,7 @@ a.mini{display:block}
 
   <footer class="rodape">
     <img src="img/logo-fs.png" alt="Fisioterapeutas do Sono" width="420" height="314" loading="lazy">
-    Educação em sono para fisioterapeutas e profissionais da saúde.<br>
+    <p class="frase">A escola que mais forma <em>fisioterapeutas do sono</em> do Brasil.</p>
     Com Dra. Flávia Baggio Nerbass, Dra. Liliane Mendes e Dra. Rafaela Andrade.
     <div><a class="duvida" href="https://wa.me/5531983988282?text=Ol%C3%A1!%20Vim%20pelo%20Instagram%20e%20tenho%20uma%20d%C3%BAvida%20sobre%20os%20cursos." data-destino="duvida-whatsapp">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
