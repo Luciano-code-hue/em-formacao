@@ -10,5 +10,68 @@
       "source": "/emformacao/:arquivo*",
       "destination": "/:arquivo*"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "https://www.fisioterapeutasdosono.com.br/",
+      "permanent": false
+    },
+    {
+      "source": "/index.html",
+      "destination": "https://www.fisioterapeutasdosono.com.br/",
+      "permanent": false
+    },
+    {
+      "source": "/emformacao/",
+      "destination": "https://www.fisioterapeutasdosono.com.br/",
+      "permanent": false
+    },
+    {
+      "source": "/emformacao/index.html",
+      "destination": "https://www.fisioterapeutasdosono.com.br/",
+      "permanent": false
+    },
+    {
+      "source": "/comecar/",
+      "destination": "https://www.fisioterapeutasdosono.com.br/",
+      "permanent": false
+    },
+    {
+      "source": "/comecar/index.html",
+      "destination": "https://www.fisioterapeutasdosono.com.br/",
+      "permanent": false
+    },
+    {
+      "source": "/formados/",
+      "destination": "https://www.fisioterapeutasdosono.com.br/",
+      "permanent": false
+    },
+    {
+      "source": "/formados/index.html",
+      "destination": "https://www.fisioterapeutasdosono.com.br/",
+      "permanent": false
+    },
+    {
+      "source": "/black2026/",
+      "destination": "https://www.fisioterapeutasdosono.com.br/",
+      "permanent": false
+    },
+    {
+      "source": "/black2026/index.html",
+      "destination": "https://www.fisioterapeutasdosono.com.br/",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/atendimento/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
   ]
 }
