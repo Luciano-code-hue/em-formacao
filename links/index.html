@@ -92,14 +92,9 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 .live:hover .capa img{transform:scale(1.02)}
 .live .corpo{padding:14px 16px 16px}
 .contador{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
-.contador .rel{display:flex;gap:6px}
-.contador .rel span{min-width:50px;padding:8px 6px 6px;border-radius:12px;background:rgb(255 255 255 / .06);border:1px solid rgb(255 255 255 / .08);text-align:center}
-.contador .rel strong{display:block;font:800 21px/1 var(--t);font-variant-numeric:tabular-nums;color:#F0D63C}
-.contador .rel small{display:block;margin-top:4px;font:600 9.5px/1 var(--t);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .contador p{font:700 14.5px/1.3 var(--t)}
 .contador p small{display:block;margin-top:3px;font:500 12.5px/1.35 var(--t);color:var(--muted)}
-.live.agora .contador .rel{display:none}
-.live.agora .contador{grid-template-columns:1fr}
+.contador{grid-template-columns:1fr}
 .live .botao{background:#F0D63C;color:#141414}
 
 /* ===== ESCOLHA ===== */
@@ -230,6 +225,10 @@ a.capa{display:block}
 .compra{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
 .compra a{padding:8px 12px;border-radius:99px;font:700 12.5px/1 var(--t)}
 .compra .comprar{background:var(--cor);color:#08111D}
+.aviso-aluno{margin:22px 0 4px;padding:14px 16px;border-radius:16px;border:1px dashed rgb(25 194 192 / .5);background:rgb(25 194 192 / .07);font-size:13.5px;line-height:1.45;color:var(--muted)}
+.aviso-aluno b{display:block;margin-bottom:3px;color:var(--ink);font:700 14.5px/1.3 var(--t)}
+p.aluno{cursor:default}p.aluno:hover{background:color-mix(in srgb,var(--cor) 7%,transparent)}
+.compra span.ehaluno{padding:8px 12px;border-radius:99px;font:600 12.5px/1 var(--t)}
 .compra .ehaluno{border:1px dashed color-mix(in srgb,var(--cor) 60%,transparent);color:var(--ink);font-weight:600}
 a.mini{display:block}
 
@@ -253,8 +252,7 @@ a.mini{display:block}
   .trio{margin:0;border-radius:0 0 32px 32px}
 }
 @media (max-width:360px){
-  .contador .rel span{min-width:44px}
-}
+  }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .revela{opacity:1;transform:none}
@@ -283,15 +281,10 @@ a.mini{display:block}
 
   <!-- ===== LIVE ===== -->
   <a class="live revela visto" id="live" href="https://cursos.fisioterapeutasdosono.com.br/lives" data-destino="bastidores">
-    <div class="capa"><img src="img/bastidores.webp" alt="Bastidores do Sono: toda terça, às 19h30, ao vivo e gratuito" width="1200" height="446"></div>
+    <div class="capa"><img src="img/bastidores.webp" alt="Bastidores do Sono: encontros ao vivo e gratuitos com as Fisioterapeutas do Sono, toda terça, às 19h30" width="1200" height="528"></div>
     <div class="corpo">
       <div class="contador" aria-live="polite">
-        <div class="rel" aria-hidden="true">
-          <span><strong data-d>0</strong><small>dias</small></span>
-          <span><strong data-h>00</strong><small>horas</small></span>
-          <span><strong data-m>00</strong><small>min</small></span>
-        </div>
-        <p data-live-texto>Próxima live do Bastidores<small>Toda terça, 19h30. Ao vivo e gratuito, para profissionais e estudantes.</small></p>
+        <p data-live-texto>Bastidores do Sono: toda terça, às 19h30<small>Ao vivo e gratuito, para profissionais e estudantes da saúde.</small></p>
       </div>
       <span class="botao">Quero participar gratuitamente <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </div>
@@ -320,6 +313,7 @@ a.mini{display:block}
       <p class="sub-sec">Os dois principais caminhos da FS, a formação completa e cursos por tema.</p>
     </div>
 
+    <div class="aviso-aluno"><b>Aluno(a) FS tem desconto</b> 10% nos cursos com o selo de aluno, 20% no Clube de Estudos e valor especial no Workshop e na Imersão O sono nos une. O desconto fica na página de cada curso, no botão de aluno.</div>
     <p class="sep">Os principais</p>
     <div class="destaques">
       <article class="passo destaque c-amb" id="passo-f5">
@@ -332,9 +326,8 @@ a.mini{display:block}
             <h3>E se for o Sono? · <em>abordagem multidisciplinar</em></h3>
             <p class="desc">Detectar, interpretar, encaminhar e intervir nos distúrbios do sono com quem está à frente das maiores pesquisas e centros de referência do Brasil.</p>
             <div class="inclui"><span>18 aulas + casos clínicos</span><span>20 especialistas</span><span>Grupo de indicações</span></div>
-            <a class="botao" href="https://pay.hotmart.com/O108149525O?off=enfzmepl" data-destino="eseforosono-checkout">Garantir minha vaga <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="aluno" href="https://pay.hotmart.com/O108149525O?off=2d6rgmzz" data-destino="eseforosono-checkout-aluno"><b>Já é aluno(a) da FS?</b> Garanta sua vaga com 20% de desconto</a>
-            <a class="detalhes" href="https://cursos.fisioterapeutasdosono.com.br/eseforosono" data-destino="eseforosono-pagina">Ver tudo sobre o curso</a>
+            <a class="botao" href="https://cursos.fisioterapeutasdosono.com.br/eseforosono" data-destino="eseforosono-pagina">Conhecer o curso <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <p class="aluno"><b>Já é aluno(a) da FS?</b> Você tem 10% de desconto. Use o botão de aluno na página do curso.</p>
           </div>
         </div>
       </article>
@@ -351,6 +344,7 @@ a.mini{display:block}
             <p class="agenda" data-agenda-clube hidden></p>
             <div class="inclui"><span>Mesa Clínica do Sono</span><span>Atualização Aplicada</span><span>Gravações</span><span>Comunidade</span></div>
             <span class="botao">Quero meu lugar à mesa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <p class="aluno"><b>Já é aluno(a) da FS?</b> No Clube, você tem 20% de desconto. Use o botão de aluno na página do Clube.</p>
           </div>
         </a>
       </article>
@@ -383,9 +377,8 @@ a.mini{display:block}
             <h3>Fundamentos da Fisioterapia <em>nos distúrbios respiratórios do sono</em></h3>
             <p class="desc">Os conceitos que você precisa para entrar na área e iniciar um tratamento completo com seus pacientes.</p>
             <div class="inclui"><span>100% online</span><span>No seu ritmo</span><span>Professoras doutoras</span></div>
-            <a class="botao" href="https://pay.hotmart.com/N108149677P?off=kshhdvfr&amp;checkoutMode=10" data-destino="fundamentos-checkout">Garantir minha vaga <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="aluno" href="https://pay.hotmart.com/N108149677P?off=z80twh5l&amp;checkoutMode=10" data-destino="fundamentos-checkout-aluno"><b>Já é aluno(a) da FS?</b> Garanta sua vaga com 20% de desconto</a>
-            <a class="detalhes" href="https://www.fisioterapeutasdosono.com.br/curso-fundamentos-respiratorios-do-sono-ta/" data-destino="fundamentos-pagina">Ver tudo sobre o curso</a>
+            <a class="botao" href="https://www.fisioterapeutasdosono.com.br/curso-fundamentos-respiratorios-do-sono-ta/" data-destino="fundamentos-pagina">Conhecer o curso <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <p class="aluno"><b>Já é aluno(a) da FS?</b> Você tem 10% de desconto. Use o botão de aluno na página do curso.</p>
           </div>
         </div>
       </article>
@@ -401,9 +394,8 @@ a.mini{display:block}
             <h3>Power Class · <em>prova de certificação</em></h3>
             <p class="desc">Revisão completa para a prova de certificação em Fisioterapia do Sono: distúrbios respiratórios e não respiratórios e a atuação do fisioterapeuta em cada condição.</p>
             <div class="inclui"><span>+40h de aulas</span><span>Acesso imediato</span><span>63% dos aprovados na última prova foram alunos da FS</span></div>
-            <a class="botao" href="https://pay.hotmart.com/W108149733I?off=2gizt1d7&amp;checkoutMode=10" data-destino="powerclass-checkout">Quero me preparar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="aluno" href="https://pay.hotmart.com/W108149733I?off=u4x6xbdm&amp;checkoutMode=10" data-destino="powerclass-checkout-aluno"><b>Já é aluno(a) da FS?</b> Garanta sua vaga com 20% de desconto</a>
-            <a class="detalhes" href="https://www.fisioterapeutasdosono.com.br/power-class/" data-destino="powerclass-pagina">Ver tudo sobre o curso</a>
+            <a class="botao" href="https://www.fisioterapeutasdosono.com.br/power-class/" data-destino="powerclass-pagina">Conhecer o curso <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <p class="aluno"><b>Já é aluno(a) da FS?</b> Você tem 10% de desconto. Use o botão de aluno na página do curso.</p>
           </div>
         </div>
       </article>
@@ -437,7 +429,7 @@ a.mini{display:block}
       <div class="tema c-tq revela" data-tema="exames">
         <a class="mini" href="https://cursos.fisioterapeutasdosono.com.br/hipoxemia" data-destino="hipoxemia-pagina" aria-label="Conhecer o curso Hipoxemia Noturna"><img src="img/hipoxemia.webp" alt="" loading="lazy" width="1200" height="432"></a>
         <div><a href="https://cursos.fisioterapeutasdosono.com.br/hipoxemia" data-destino="hipoxemia-pagina"><h4>Hipoxemia Noturna</h4><p>Interprete T90, IAH, IDO e carga hipóxica e transforme dados em conduta.</p></a>
-          <div class="compra"><a class="comprar" href="https://pay.hotmart.com/R108149554R?off=bynnsqhq&amp;checkoutMode=10" data-destino="hipoxemia-checkout">Comprar</a><a class="ehaluno" href="https://pay.hotmart.com/R108149554R?off=kzi86yr5&amp;checkoutMode=10" data-destino="hipoxemia-checkout-aluno">Aluno(a) FS: 20% off</a></div>
+          <div class="compra"><a class="comprar" href="https://cursos.fisioterapeutasdosono.com.br/hipoxemia" data-destino="hipoxemia-pagina">Conhecer o curso</a><span class="ehaluno">Aluno(a) FS: 10% off</span></div>
         </div>
       </div>
       <a class="tema c-tq revela" data-tema="exames" href="https://cursos.fisioterapeutasdosono.com.br/workshopfss" data-destino="workshop">
@@ -451,7 +443,7 @@ a.mini{display:block}
       <div class="tema c-tq revela" data-tema="publicos">
         <a class="mini" href="https://www.fisioterapeutasdosono.com.br/atuacao-do-fisioterapeuta-no-sono-infantil/" data-destino="infantil-pagina" aria-label="Conhecer o curso de sono infantil"><img src="img/infantil.webp" alt="" loading="lazy" width="1200" height="445"></a>
         <div><a href="https://www.fisioterapeutasdosono.com.br/atuacao-do-fisioterapeuta-no-sono-infantil/" data-destino="infantil-pagina"><h4>Atuação do fisioterapeuta no sono infantil</h4><p>Sono normal por faixa etária, distúrbios da infância e adaptação da terapia pressórica na criança.</p></a>
-          <div class="compra"><a class="comprar" href="https://pay.hotmart.com/Y108149756D?off=8crdv6uy&amp;checkoutMode=10" data-destino="infantil-checkout">Comprar</a></div>
+          <div class="compra"><a class="comprar" href="https://www.fisioterapeutasdosono.com.br/atuacao-do-fisioterapeuta-no-sono-infantil/" data-destino="infantil-pagina">Conhecer o curso</a></div>
         </div>
       </div>
       <a class="tema c-wpp revela" data-tema="publicos" href="https://wa.link/z2olvj" data-destino="reabilitacao">
@@ -461,7 +453,7 @@ a.mini{display:block}
       <div class="tema c-car revela" data-tema="carreira">
         <a class="mini" href="https://cursos.fisioterapeutasdosono.com.br/b-como-empreender" data-destino="empreender-pagina" aria-label="Conhecer o curso Como Empreender"><img src="img/efs.webp" alt="" loading="lazy" width="1200" height="445"></a>
         <div><a href="https://cursos.fisioterapeutasdosono.com.br/b-como-empreender" data-destino="empreender-pagina"><h4>Como Empreender na Fisioterapia do Sono</h4><p>Marca, PF ou PJ, operadoras, precificação e captação de pacientes, com 10 especialistas. 1 ano de acesso e certificado.</p></a>
-          <div class="compra"><a class="comprar" href="https://pay.hotmart.com/R108149587E?off=z2b3ljkl&amp;checkoutMode=10" data-destino="empreender-checkout">Comprar</a><a class="ehaluno" href="https://pay.hotmart.com/R108149587E?off=0tqd4d6p&amp;checkoutMode=10" data-destino="empreender-checkout-aluno">Aluno(a) FS: 20% off</a></div>
+          <div class="compra"><a class="comprar" href="https://cursos.fisioterapeutasdosono.com.br/b-como-empreender" data-destino="empreender-pagina">Conhecer o curso</a><span class="ehaluno">Aluno(a) FS: 10% off</span></div>
         </div>
       </div>
       <a class="tema c-wpp revela" data-tema="carreira" href="https://wa.link/db84vn" data-destino="marketing">
@@ -492,6 +484,7 @@ a.mini{display:block}
       <p class="resposta" data-resposta-area aria-live="polite"></p>
     </div>
 
+    <div class="aviso-aluno"><b>Aluno(a) FS tem desconto</b> 10% nos cursos com o selo de aluno, 20% no Clube de Estudos e valor especial no Workshop e na Imersão O sono nos une. O desconto fica na página de cada curso, no botão de aluno.</div>
     <p class="sep">Os principais</p>
     <div class="destaques">
       <article class="passo destaque c-amb" id="passo-m1">
@@ -503,9 +496,8 @@ a.mini{display:block}
             <h3>E se for o Sono? · <em>abordagem multidisciplinar</em></h3>
             <p class="desc">Saiba quando ligar o radar, qual exame pedir, como ler o laudo e para quem encaminhar. Aulas de medicina, odontologia, fonoaudiologia, psicologia, nutrição e fisioterapia do sono.</p>
             <div class="inclui"><span>18 aulas + casos clínicos</span><span>20 especialistas</span><span>Grupo de indicações</span></div>
-            <a class="botao" href="https://pay.hotmart.com/O108149525O?off=enfzmepl" data-destino="eseforosono-checkout-multi">Garantir minha vaga <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="aluno" href="https://pay.hotmart.com/O108149525O?off=2d6rgmzz" data-destino="eseforosono-checkout-aluno-multi"><b>Já é aluno(a) da FS?</b> Garanta sua vaga com 20% de desconto</a>
-            <a class="detalhes" href="https://cursos.fisioterapeutasdosono.com.br/eseforosono" data-destino="eseforosono-pagina-multi">Ver tudo sobre o curso</a>
+            <a class="botao" href="https://cursos.fisioterapeutasdosono.com.br/eseforosono" data-destino="eseforosono-pagina-multi">Conhecer o curso <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <p class="aluno"><b>Já é aluno(a) da FS?</b> Você tem 10% de desconto. Use o botão de aluno na página do curso.</p>
           </div>
         </div>
       </article>
@@ -521,6 +513,7 @@ a.mini{display:block}
             <p class="agenda" data-agenda-clube hidden></p>
             <div class="inclui"><span>Mesa Clínica do Sono</span><span>Atualização Aplicada</span><span>Convidados</span><span>Gravações</span></div>
             <span class="botao">Quero meu lugar à mesa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <p class="aluno"><b>Já é aluno(a) da FS?</b> No Clube, você tem 20% de desconto. Use o botão de aluno na página do Clube.</p>
           </div>
         </a>
       </article>
@@ -622,7 +615,6 @@ a.mini{display:block}
 
   /* ---------- Contagem para a próxima live (terça, 19h30 de Brasília = 22h30 UTC) ---------- */
   var live = document.getElementById('live');
-  var cd = { d: live.querySelector('[data-d]'), h: live.querySelector('[data-h]'), m: live.querySelector('[data-m]') };
   var txt = live.querySelector('[data-live-texto]');
   var selo = document.querySelector('[data-selo]');
   var DURACAO = 90 * 60000;
@@ -642,7 +634,6 @@ a.mini{display:block}
     for(var i = 0; i < 20 && semLive(diaBrasilia(d.getTime())); i++) d.setUTCDate(d.getUTCDate() + 7);
     return d.getTime();
   }
-  function doisDig(n){ return (n < 10 ? '0' : '') + n; }
   function atualizarLive(){
     var agora = Date.now(), inicio = proximaLive(agora), resta = inicio - agora;
     if(resta <= 0){
@@ -652,14 +643,10 @@ a.mini{display:block}
       return;
     }
     live.classList.remove('agora');
-    var min = Math.floor(resta / 60000);
-    cd.d.textContent = Math.floor(min / 1440);
-    cd.h.textContent = doisDig(Math.floor(min % 1440 / 60));
-    cd.m.textContent = doisDig(min % 60);
-    var dia = diaBrasilia(inicio), hoje = dia === diaBrasilia(agora);
-    var ddmm = dia.slice(8, 10) + '/' + dia.slice(5, 7);
-    selo.textContent = hoje ? 'Live hoje · 19h30' : 'Próxima live · terça, ' + ddmm;
-    txt.innerHTML = (hoje ? 'Hoje tem Bastidores do Sono, às 19h30' : 'Próxima live: terça, ' + ddmm + ', às 19h30') + '<small>Ao vivo e gratuito, para profissionais e estudantes da saúde.</small>';
+    /* Sem data da próxima live na bio (pedido do Luciano, 03/12/2026): só o texto fixo. */
+    var hoje = diaBrasilia(inicio) === diaBrasilia(agora);
+    selo.textContent = hoje ? 'Live hoje · 19h30' : 'Live toda terça · 19h30';
+    txt.innerHTML = (hoje ? 'Hoje tem Bastidores do Sono, às 19h30' : 'Bastidores do Sono: toda terça, às 19h30') + '<small>Ao vivo e gratuito, para profissionais e estudantes da saúde.</small>';
   }
   /* ---------- Agenda do Clube (quartas, 20h de Brasília). Acrescente as próximas datas aqui. ---------- */
   var CLUBE_DATAS = ['2026-12-09', '2026-12-16'];
