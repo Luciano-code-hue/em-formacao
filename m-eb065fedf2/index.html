@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Métricas FS</title>
+<link rel="icon" href="fs.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#eef1ef,#0b131d);--sf:light-dark(#ffffff,#132131);--sf2:light-dark(#f6f8f7,#18293c);
+--ink:light-dark(#0f1c2d,#e7eeee);--mut:light-dark(#4f5e6a,#a9b8c2);--ln:light-dark(#dbe2e0,#26394d);
+--pet:#0f8486;--tur:#3ddad3;--acc:light-dark(#0f8486,#3ddad3)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Josefin Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0;line-height:1.2}
+button,select,input{font:inherit;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 60px}
+/* acesso */
+#porta{min-height:100vh;display:grid;place-items:center;padding:20px}
+.cx{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:32px 28px;max-width:400px;width:100%;text-align:center;box-shadow:0 10px 40px rgb(0 0 0/.08)}
+.cx img{width:72px;height:72px;border-radius:16px}
+.cx h1{font-size:26px;margin:14px 0 6px}
+.cx p{color:var(--mut);margin:0 0 20px}
+.cx input[type=password]{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--ln);background:var(--sf2);font-size:17px}
+.cx label{display:flex;gap:8px;align-items:center;justify-content:center;margin:14px 0;color:var(--mut);font-size:15px;cursor:pointer}
+.bt{border:0;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer;background:var(--pet);color:#fff}
+.bt.sec{background:transparent;color:var(--acc);border:1px solid var(--ln);padding:8px 14px;font-weight:600}
+.cx .bt{width:100%;font-size:17px}
+.erro{color:#d23c3c;font-weight:600;min-height:24px;margin-top:10px}
+/* painel */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.top img{width:48px;height:48px;border-radius:12px}
+.top h1{font-size:26px}
+.top .at{color:var(--mut);font-size:14px}
+.top .sp{flex:1}
+.filtro{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:10px 14px;margin-bottom:18px}
+.filtro b{font-weight:600;color:var(--mut);font-size:14px}
+select{border:1px solid var(--ln);background:var(--sf2);border-radius:10px;padding:8px 10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:22px}
+.tile{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:14px 16px}
+.tile .r{color:var(--mut);font-size:14px;font-weight:600}
+.tile .v{font-size:30px;font-weight:700;line-height:1.15;margin-top:4px;font-variant-numeric:tabular-nums}
+.tile .s{color:var(--mut);font-size:13px}
+.rels{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-bottom:22px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:18px 20px}
+.card h2{font-size:21px;margin-bottom:4px}
+.card .sub{color:var(--mut);font-size:14px;margin-bottom:10px}
+.txt p{margin:0 0 8px}
+.txt p:first-child{font-weight:700;color:var(--acc)}
+.vazio{color:var(--mut);font-style:italic}
+.sec-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+.sec-h h2{font-size:22px}
+.sec-h span{color:var(--mut);font-size:14px}
+.tb{background:var(--sf);border:1px solid var(--ln);border-radius:16px;overflow-x:auto;margin-bottom:22px}
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--ln);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th{font-size:13px;color:var(--mut);font-weight:700;cursor:pointer;user-select:none;position:sticky;top:0;background:var(--sf)}
+th:hover{color:var(--ink)}
+th.on{color:var(--acc)}
+th:nth-child(-n+3),td:nth-child(-n+3){text-align:left}
+td.tit{white-space:normal;min-width:240px;max-width:360px}
+tr:last-child td{border-bottom:0}
+tr.dest td{background:light-dark(#e8f6f5,#123437)}
+.fmt{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px}
+.fmt::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--f)}
+.selo{display:inline-block;margin-left:6px;font-size:12px;font-weight:700;color:#fff;background:var(--pet);border-radius:6px;padding:1px 6px;vertical-align:1px}
+.nd{color:var(--mut)}
+a{color:var(--acc)}
+.nota{color:var(--mut);font-size:13px;margin-top:-12px;margin-bottom:22px}
+@media (max-width:600px){.top h1{font-size:22px}.tile .v{font-size:25px}}
+</style>
+</head>
+<body>
+<div id="porta">
+  <form class="cx" id="form" autocomplete="off">
+    <img src="fs.png" alt="Fisioterapeutas do Sono">
+    <h1>Métricas FS</h1>
+    <p>Área restrita do time. Digite a senha para ver os números do Instagram e do YouTube.</p>
+    <input type="password" id="senha" placeholder="Senha" aria-label="Senha" autocomplete="current-password" required>
+    <label><input type="checkbox" id="lembrar"> Lembrar neste aparelho</label>
+    <button class="bt" id="entrar">Entrar</button>
+    <div class="erro" id="erro" role="alert"></div>
+  </form>
+</div>
+<div class="wrap" id="app" hidden></div>
+<script>
+const CHAVE = {"salt":"6l6jY0gdAn+ctkdoc5Kn4w==","iv":"k3js/70UuHeuqvZ4","it":600000,"ct":"XJ+6E8yImuGXnolEv4GZMeOPS8v3tUK8cxyV2qkemikBgFRjQJCZ8/ptCQXZvD4QwAypo9w4TRM9T57pw0u/UM573q5HYuq2cgVXQCQMI3vR3lp507dNH+LpdPW4DvZyVoY9tjDqpuVQwuOYSgMr3y+n7r2Tgs0pWoQWxNU5Fu5D/vBpUrm0UcHovX0hq5z7HqhwW1qLGYeHRA=="};
+const $ = s => document.querySelector(s);
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const sb = crypto.subtle;
+const ECDH = {name:'ECDH', namedCurve:'P-256'};
+// guarda a chave já destravada (não exportável) no aparelho, se a pessoa pedir
+const idb = (modo, fn) => new Promise((ok, no) => { const r = indexedDB.open('metricas-fs', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('k');
+  r.onsuccess = () => { const t = r.result.transaction('k', modo), q = fn(t.objectStore('k')); t.oncomplete = () => ok(q && q.result); t.onerror = () => no(t.error); };
+  r.onerror = () => no(r.error); });
+const guardar = k => idb('readwrite', s => s.put(k, 'chave')).catch(() => {});
+const lerGuardada = () => idb('readonly', s => s.get('chave')).catch(() => null);
+const esquecer = () => idb('readwrite', s => s.delete('chave')).catch(() => {});
+
+async function destravar(senha) {
+  const base = await sb.importKey('raw', new TextEncoder().encode(senha), 'PBKDF2', false, ['deriveKey']);
+  const k = await sb.deriveKey({name:'PBKDF2', salt: b64(CHAVE.salt), iterations: CHAVE.it, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, ['decrypt']);
+  const pk8 = await sb.decrypt({name:'AES-GCM', iv: b64(CHAVE.iv)}, k, b64(CHAVE.ct));
+  return sb.importKey('pkcs8', pk8, ECDH, false, ['deriveKey']);
+}
+async function abrirDados(priv) {
+  const r = await fetch('dados.json?t=' + Date.now(), {cache:'no-store'});
+  if (!r.ok) throw new Error('Não consegui carregar os dados (' + r.status + ').');
+  const d = await r.json();
+  const epk = await sb.importKey('jwk', d.epk, ECDH, false, []);
+  const k = await sb.deriveKey({name:'ECDH', public: epk}, priv, {name:'AES-GCM', length:256}, false, ['decrypt']);
+  const txt = await sb.decrypt({name:'AES-GCM', iv: b64(d.iv)}, k, b64(d.ct));
+  return JSON.parse(new TextDecoder().decode(txt));
+}
+
+$('#form').addEventListener('submit', async e => {
+  e.preventDefault(); const bt = $('#entrar'), er = $('#erro'); er.textContent = ''; bt.disabled = true; bt.textContent = 'Abrindo...';
+  let priv;
+  try { priv = await destravar($('#senha').value); }
+  catch { er.textContent = 'Senha incorreta.'; bt.disabled = false; bt.textContent = 'Entrar'; return; }
+  try { const d = await abrirDados(priv); if ($('#lembrar').checked) await guardar(priv); mostrar(d); }
+  catch (x) { er.textContent = x.message || 'Erro ao abrir os dados.'; }
+  bt.disabled = false; bt.textContent = 'Entrar';
+});
+(async () => { const k = await lerGuardada(); if (!k) return; try { mostrar(await abrirDados(k)); } catch { await esquecer(); } })();
+
+// ---------- painel ----------
+const FMT = {Reel:['Reels','#d6408f'], Carrossel:['Carrossel','#14a89c'], 'Estático':['Estático','#8b5cf6'], Shorts:['Shorts','#e5322d'], Live:['Live','#5b7fb8']};
+const MES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const n = v => v == null ? '<span class="nd">sem dado</span>' : Number(v).toLocaleString('pt-BR');
+const pct = v => v == null ? '<span class="nd">sem dado</span>' : v.toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2}) + '%';
+const dm = s => s ? s.slice(8,10) + '/' + s.slice(5,7) : '';
+const nomeMes = k => { const [a, m] = k.split('-'); return MES[+m - 1][0].toUpperCase() + MES[+m - 1].slice(1) + ' de ' + a; };
+const segDaSemana = k => { const [a, w] = k.split('-S').map(Number); const j4 = new Date(Date.UTC(a, 0, 4)); const d = (j4.getUTCDay() + 6) % 7;
+  return new Date(j4.getTime() + ((w - 1) * 7 - d) * 864e5); };
+const iso = d => d.toISOString().slice(0, 10);
+const faixaSemana = k => { const s = segDaSemana(k), f = new Date(s.getTime() + 6 * 864e5); return [iso(s), iso(f)]; };
+const nomeSemana = k => { const [s, f] = faixaSemana(k); return 'Semana de ' + dm(s) + ' a ' + dm(f); };
+const base = p => p.m.alcance ?? p.m.visualizacoes;
+const taxa = p => { const b = base(p), x = (p.m.salvamentos ?? 0) + (p.m.compartilhamentos ?? 0);
+  return b ? x / b * 100 : null; };
+const paragrafos = t => t ? t.split(/\n+/).filter(Boolean).map(l => '<p>' + esc(l) + '</p>').join('') : '<p class="vazio">Sem análise para este período.</p>';
+let D, sel = {mes:'', sem:'', ord:'data', dir:-1};
+
+function mostrar(d) {
+  D = d; $('#porta').hidden = true; $('#app').hidden = false;
+  const meses = Object.keys(d.relatorios).filter(k => /^\d{4}-\d{2}$/.test(k)).sort().reverse();
+  const sems = Object.keys(d.relatorios).filter(k => /-S\d+$/.test(k)).sort().reverse();
+  sel.mes = sel.mes || meses[0] || ''; sel.sem = sel.sem || sems[0] || '';
+  desenhar(meses, sems);
+}
+function desenhar(meses, sems) {
+  const d = D, ig = d.posts.filter(p => p.rede === 'ig'), yt = d.posts.filter(p => p.rede === 'yt');
+  const doMes = ig.filter(p => p.data && p.data.startsWith(sel.mes));
+  const soma = c => doMes.reduce((a, p) => a + (p.m[c] ?? 0), 0);
+  const tem = c => doMes.some(p => p.m[c] != null);
+  const sc = soma('salvamentos') + soma('compartilhamentos'), bs = doMes.reduce((a, p) => a + (base(p) ?? 0), 0);
+  const ins = d.canais?.[sel.mes]?.ytIns;
+  const at = new Date(d.atualizadoEm);
+  const rotTaxa = doMes.map(taxa).filter(v => v != null).sort((a, b) => b - a);
+  const corte = rotTaxa[1] ?? rotTaxa[0];
+  const ordenado = [...doMes].sort((a, b) => { const v = p => sel.ord === 'data' ? p.data + (p.hora || '') : sel.ord === 'taxa' ? (taxa(p) ?? -1) : sel.ord === 'tipo' ? p.tipo : sel.ord === 'titulo' ? p.titulo : (p.m[sel.ord] ?? -1);
+    const x = v(a), y = v(b); return (x > y ? 1 : x < y ? -1 : 0) * sel.dir; });
+  const cols = [['data','Data'],['tipo','Formato'],['titulo','Post'],['alcance','Alcance'],['visualizacoes','Visualizações'],['curtidas','Curtidas'],['comentarios','Comentários'],['salvamentos','Salvamentos'],['compartilhamentos','Compartilh.'],['seguidores','Seguidores'],['taxa','Salv. + comp.']];
+  const tile = (r, v, s) => `<div class="tile"><div class="r">${r}</div><div class="v">${v}</div>${s ? `<div class="s">${s}</div>` : ''}</div>`;
+  const tag = t => { const f = FMT[t] || [t || 'Post', '#8a96a0']; return `<span class="fmt" style="--f:${f[1]}">${esc(f[0])}</span>`; };
+  const ytTipo = p => /shorts\//.test(p.link) ? 'Shorts' : 'Live';
+  $('#app').innerHTML = `
+  <div class="top"><img src="fs.png" alt=""><div><h1>Métricas FS</h1>
+    <div class="at">Atualizado em ${at.toLocaleDateString('pt-BR')} às ${at.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'})}. Os números se renovam todo dia ao meio-dia.</div></div>
+    <span class="sp"></span><button class="bt sec" id="sair">Sair</button></div>
+  <div class="filtro"><b>Mês</b><select id="selMes">${meses.map(k => `<option value="${k}"${k === sel.mes ? ' selected' : ''}>${nomeMes(k)}</option>`).join('')}</select>
+    <b>Semana</b><select id="selSem">${sems.map(k => `<option value="${k}"${k === sel.sem ? ' selected' : ''}>${nomeSemana(k)}</option>`).join('')}</select></div>
+  <div class="tiles">
+    ${tile('Posts no Instagram', doMes.length, nomeMes(sel.mes))}
+    ${tile('Alcance', tem('alcance') ? n(soma('alcance')) : n(null), 'soma dos posts do mês')}
+    ${tile('Visualizações', tem('visualizacoes') ? n(soma('visualizacoes')) : n(null), 'soma dos posts do mês')}
+    ${tile('Salvamentos + compartilhamentos', n(sc), bs ? pct(sc / bs * 100) + ' do alcance' : '')}
+    ${tile('Novos seguidores', tem('seguidores') ? n(soma('seguidores')) : n(null), 'vindos dos posts')}
+    ${tile('Inscritos no YouTube', n(ins), 'canal Fisioterapeutas do Sono')}
+  </div>
+  <div class="rels">
+    <div class="card"><h2>Análise da semana</h2><div class="sub">${sel.sem ? nomeSemana(sel.sem) : ''}</div><div class="txt">${paragrafos(d.relatorios[sel.sem]?.texto)}</div></div>
+    <div class="card"><h2>Análise do mês</h2><div class="sub">${sel.mes ? nomeMes(sel.mes) : ''}</div><div class="txt">${paragrafos(d.relatorios[sel.mes]?.texto)}</div></div>
+  </div>
+  <div class="sec-h"><h2>Posts do Instagram</h2><span>${nomeMes(sel.mes)}. Clique no nome da coluna para ordenar. As 2 linhas destacadas são as de melhor taxa de salvamentos + compartilhamentos.</span></div>
+  <div class="tb"><table><thead><tr>${cols.map(([k, t]) => `<th data-o="${k}" class="${sel.ord === k ? 'on' : ''}">${t}${sel.ord === k ? (sel.dir < 0 ? ' ↓' : ' ↑') : ''}</th>`).join('')}</tr></thead><tbody>
+  ${ordenado.map(p => { const t = taxa(p), dest = t != null && corte != null && t >= corte && t > 0;
+    return `<tr class="${dest ? 'dest' : ''}"><td>${dm(p.data)} ${esc(p.hora || '')}</td><td>${tag(p.tipo)}</td><td class="tit">${esc(p.titulo)}${(p.titulo || '').length >= 75 ? '...' : ''}${dest ? '<span class="selo">Destaque</span>' : ''}</td>
+    <td>${n(p.m.alcance)}</td><td>${n(p.m.visualizacoes)}</td><td>${n(p.m.curtidas)}</td><td>${n(p.m.comentarios)}</td><td>${n(p.m.salvamentos)}</td><td>${n(p.m.compartilhamentos)}</td><td>${n(p.m.seguidores)}</td><td>${pct(t)}</td></tr>`; }).join('') || '<tr><td colspan="11" class="vazio">Nenhum post neste mês.</td></tr>'}
+  </tbody></table></div>
+  <p class="nota">Taxa = (salvamentos + compartilhamentos) ÷ alcance. Quando a Meta não mostra o alcance, a conta usa as visualizações.</p>
+  <div class="sec-h"><h2>YouTube</h2><span>Shorts e lives dos últimos 60 dias</span></div>
+  <div class="tb"><table style="min-width:520px"><thead><tr><th>Vídeo</th><th>Formato</th><th></th><th>Visualizações</th><th>Comentários</th></tr></thead><tbody>
+  ${yt.map(p => `<tr><td><a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.titulo || p.link.replace(/^https?:\/\/(www\.)?/, ''))}</a></td><td>${tag(ytTipo(p))}</td><td></td><td>${n(p.m.visualizacoes)}</td><td>${n(p.m.comentarios)}</td></tr>`).join('') || '<tr><td colspan="5" class="vazio">Nenhum vídeo.</td></tr>'}
+  </tbody></table></div>`;
+  $('#sair').onclick = async () => { await esquecer(); location.reload(); };
+  $('#selMes').onchange = e => { sel.mes = e.target.value; desenhar(meses, sems); };
+  $('#selSem').onchange = e => { sel.sem = e.target.value; desenhar(meses, sems); };
+  document.querySelectorAll('th[data-o]').forEach(th => th.onclick = () => { const o = th.dataset.o; sel.dir = sel.ord === o ? -sel.dir : (o === 'titulo' || o === 'tipo' ? 1 : -1); sel.ord = o; desenhar(meses, sems); });
+}
+</script>
+</body>
+</html>
