@@ -621,7 +621,7 @@ a.mini{display:block}
   /* Terças SEM live (pausas, feriados, férias). Formato AAAA-MM-DD. Basta acrescentar a data aqui. */
   var SEM_LIVE = ['2026-12-01'];
   /* Férias da FS (início e fim, inclusive). Vale para o Bastidores e para o Clube. */
-  var FERIAS = [['2026-12-17', '2027-01-13']];
+  var FERIAS = [['2026-12-17', '2027-01-12']];
   function diaBrasilia(t){ return new Date(t - 3 * 3600000).toISOString().slice(0, 10); }
   function emFerias(dia){ return FERIAS.some(function(f){ return dia >= f[0] && dia <= f[1]; }); }
   function semLive(dia){ return SEM_LIVE.indexOf(dia) > -1 || emFerias(dia); }
@@ -649,7 +649,7 @@ a.mini{display:block}
     txt.innerHTML = (hoje ? 'Hoje tem Bastidores do Sono, às 19h30' : 'Bastidores do Sono: toda terça, às 19h30') + '<small>Ao vivo e gratuito, para profissionais e estudantes da saúde.</small>';
   }
   /* ---------- Agenda do Clube (quartas, 20h de Brasília). Acrescente as próximas datas aqui. ---------- */
-  var CLUBE_DATAS = ['2026-12-09', '2026-12-16'];
+  var CLUBE_DATAS = ['2026-12-09', '2026-12-16', '2027-01-13', '2027-01-27'];
   var agendas = [].slice.call(document.querySelectorAll('[data-agenda-clube]'));
   var MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
   function ddmm(dia){ return dia.slice(8, 10) + '/' + dia.slice(5, 7); }
