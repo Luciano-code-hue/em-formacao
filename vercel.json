@@ -85,6 +85,15 @@
           "value": "no-cache"
         }
       ]
+    },
+    {
+      "source": "/presente/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }
