@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /atendimento/
+Disallow: /aprovacao-clube/
+Disallow: /presente/
+
+Sitemap: https://fisioterapeutasdosonomkt.com.br/sitemap.xml
